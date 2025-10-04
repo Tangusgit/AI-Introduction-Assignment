@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up — Tangus Academy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="centered">
+  <div class="signup-card">
+    <h1>Tangus Academy</h1>
+    <p class="slogan">Where Curiosity Breaches Limits.</p>
+
+    <form id="signup-form" novalidate>
+      <label for="username">Choose a username (letters only)</label>
+      <input id="username" name="username" type="text" minlength="2" maxlength="20"
+             autocomplete="off" required pattern="[A-Za-z]+" placeholder="e.g. Tangus" />
+      <small class="hint">Letters only — no spaces or numbers.</small>
+
+      <div class="form-actions">
+        <button type="submit">Create Account</button>
+      </div>
+    </form>
+
+    <p class="muted small">Already have an account? <a href="index.html">Go to dashboard</a></p>
+  </div>
+
+  <script>
+    // signup page validation + store username
+    const form = document.getElementById('signup-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('username');
+      const val = inp.value.trim();
+
+      if (!/^[A-Za-z]+$/.test(val)) {
+        alert('Username must contain letters only (A–Z). No spaces or numbers.');
+        return;
+      }
+
+      localStorage.setItem('ta_username', val);
+      // initialize empty completed array if none
+      if (!localStorage.getItem('ta_completedCourses')) {
+        localStorage.setItem('ta_completedCourses', JSON.stringify([]));
+      }
+      // default theme
+      if (!localStorage.getItem('ta_theme')) {
+        localStorage.setItem('ta_theme', 'dark');
+      }
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

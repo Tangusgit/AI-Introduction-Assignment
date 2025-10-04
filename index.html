@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tangus Academy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>Tangus Academy</h1>
+      <p class="slogan">Where Curiosity Breaches Limits.</p>
+    </div>
+    <div class="header-actions">
+      <div id="greeting"></div>
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="profile-panel">
+      <div class="profile-card">
+        <h3>Profile</h3>
+        <p class="username" id="profile-username">—</p>
+        <div class="progress-wrap">
+          <div class="progress-info">
+            <span id="progress-text">0 / 3 completed</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill"></div>
+          </div>
+        </div>
+        <button id="signout-btn" class="muted">Sign out</button>
+      </div>
+
+      <div class="quote-card">
+        <h4>Daily Motivation</h4>
+        <blockquote id="motivation">“Keep hacking your limits.”</blockquote>
+        <button id="new-quote" class="small">New quote</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <h2>Courses</h2>
+      <div id="course-list" class="course-grid">
+        <!-- Course cards injected here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Course Details Modal -->
+  <div id="course-modal" class="modal" aria-hidden="true">
+    <div class="modal-inner">
+      <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+      <img id="modal-image" src="" alt="" class="modal-image"/>
+      <h3 id="modal-title"></h3>
+      <p id="modal-description"></p>
+      <div class="modal-actions">
+        <button id="complete-btn">Mark as Completed</button>
+        <button id="open-course" class="muted">Open (placeholder)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
